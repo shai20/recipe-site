@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מתכונים</title>
+<meta name="theme-color" content="#c65a3a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Heebo',system-ui,sans-serif;background:#faf6f1;color:#2b2118;min-height:100vh}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(250,246,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid #eee0d4}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;white-space:nowrap;color:#c65a3a}
+.brand svg{width:26px;height:26px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #eadfd3;border-radius:999px;padding:8px 14px;max-width:440px}
+.search svg{width:18px;height:18px;flex:none;opacity:.55}
+.search input{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0}
+.plus{display:flex;align-items:center;gap:7px;background:#c65a3a;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(198,90,58,.35);white-space:nowrap}
+.plus:hover{background:#b44d30}
+.plus:active{transform:scale(.97)}
+.plus svg{width:18px;height:18px}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+.stats{color:#8a7a6b;font-size:14px;margin:2px 4px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #f0e5d8;border-radius:16px;overflow:hidden;cursor:pointer;transition:.15s;box-shadow:0 2px 8px rgba(90,60,40,.06)}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(90,60,40,.12)}
+.thumb{position:relative;aspect-ratio:16/9;background:#efe4d7}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.grad{width:100%;height:100%}
+.grad0{background:linear-gradient(135deg,#f6b26b,#e07a5f)}
+.grad1{background:linear-gradient(135deg,#81b29a,#5c8a72)}
+.grad2{background:linear-gradient(135deg,#f2cc8f,#e07a5f)}
+.grad3{background:linear-gradient(135deg,#a8c8ec,#7aa6d9)}
+.grad4{background:linear-gradient(135deg,#d8a7b1,#b76e79)}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.play span{width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.cardbody{padding:12px 14px 14px}
+.cardbody h3{margin:0 0 4px;font-size:17px}
+.cardbody p{margin:0;color:#8a7a6b;font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{text-align:center;color:#8a7a6b;padding:60px 20px}
+.empty .big{font-size:46px;margin-bottom:10px}
+.empty p{margin:0 0 18px}
+.empty button{display:inline-block;background:#fff;border:2px solid #c65a3a;color:#c65a3a;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}
+.empty button:hover{background:#c65a3a;color:#fff}
+.overlay{position:fixed;inset:0;background:rgba(43,33,24,.45);display:none;align-items:flex-start;justify-content:center;padding:20px 16px;z-index:50;overflow-y:auto}
+.overlay.open{display:flex}
+.panel{background:#fff;border-radius:18px;width:100%;max-width:540px;margin:auto;padding:22px;box-shadow:0 20px 60px rgba(43,33,24,.3)}
+.panel h2{margin:0 0 14px;font-size:20px}
+label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px;color:#5c4f43}
+input[type=text],textarea{width:100%;border:1px solid #eadfd3;border-radius:10px;padding:10px 12px;font:inherit;outline:0;background:#fbf8f4;color:#2b2118}
+textarea{min-height:140px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus{border-color:#c65a3a}
+.filebtn{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed #d9c9b8;border-radius:10px;padding:10px 16px;font:inherit;font-size:14px;color:#5c4f43;cursor:pointer;background:#fbf8f4}
+.filebtn:hover{border-color:#c65a3a;color:#c65a3a}
+.fname{font-size:13px;color:#c65a3a;margin-inline-start:8px}
+.hint{font-size:12.5px;color:#9c8d7e;margin-top:4px}
+.or{display:flex;align-items:center;gap:10px;color:#9c8d7e;font-size:12.5px;margin:10px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#eadfd3}
+.actions{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;padding:11px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:#c65a3a;color:#fff}
+.btn.primary:hover{background:#b44d30}
+.btn.ghost{background:#f2e9df;color:#5c4f43}
+.btn.ghost:hover{background:#e9ddd0}
+.viewvideo{width:100%;border-radius:12px;aspect-ratio:16/9;background:#000;border:0;display:block}
+.viewtext{white-space:pre-wrap;line-height:1.7;font-size:15px;background:#fbf8f4;border-radius:12px;padding:14px;margin-top:16px}
+.del{margin-top:16px;background:none;border:0;color:#c0392b;font:inherit;font-size:14px;cursor:pointer;padding:4px}
+.del:hover{text-decoration:underline}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2b2118;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:640px){.plus .txt{display:none}.plus{padding:10px 14px}.search{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v1a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7v-1z"/><path d="M6.5 11V8.5A2.5 2.5 0 0 1 9 6h6a2.5 2.5 0 0 1 2.5 2.5V11"/><path d="M2.5 13.5h19"/></svg>
+    מתכונים
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="q" type="text" placeholder="חיפוש מתכון..." autocomplete="off">
+  </div>
+  <button id="addBtn" class="plus" aria-label="הוספת מתכון">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    <span class="txt">הוספת מתכון</span>
+  </button>
+</header>
+<main>
+  <div class="stats" id="stats"></div>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" style="display:none">
+    <div class="big">🍲</div>
+    <p id="emptyMsg"></p>
+    <button id="emptyAdd">הוספת מתכון ראשון</button>
+  </div>
+</main>
+
+<div class="overlay" id="addOverlay">
+  <form class="panel" id="addForm">
+    <h2>הוספת מתכון</h2>
+    <label for="rName">שם המתכון</label>
+    <input id="rName" type="text" placeholder="לדוגמה: שקשוקה של אמא" required>
+    <label for="rText">המתכון (מצרכים והכנה)</label>
+    <textarea id="rText" placeholder="מצרכים:&#10;...&#10;&#10;אופן ההכנה:&#10;..."></textarea>
+    <label>סרטון (אופציונלי)</label>
+    <div>
+      <label class="filebtn" for="rFile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        בחירת קובץ סרטון
+      </label>
+      <span class="fname" id="fileName"></span>
+      <input id="rFile" type="file" accept="video/*" style="display:none">
+      <div class="hint">הסרטון נשמר בדפדפן שלך, רצוי עד כמה עשרות MB</div>
+      <div class="or">או</div>
+      <input id="rLink" type="text" placeholder="קישור YouTube">
+    </div>
+    <div class="actions">
+      <button type="submit" class="btn primary">שמירה</button>
+      <button type="button" class="btn ghost" id="cancelAdd">ביטול</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="viewOverlay">
+  <div class="panel">
+    <h2 id="vName"></h2>
+    <div id="vMedia"></div>
+    <div id="vText" class="viewtext" style="display:none"></div>
+    <button class="del" id="vDel">מחיקת המתכון</button>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="closeView">סגירה</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const DB_NAME='recipes-db', STORE='recipes';
+let dbPromise=null;
+function db(){
+  if(!dbPromise){dbPromise=new Promise((res,rej)=>{
+    const r=indexedDB.open(DB_NAME,1);
+    r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});
+    r.onsuccess=()=>res(r.result);
+    r.onerror=()=>rej(r.error);
+  })}
+  return dbPromise;
+}
+function put(r){return db().then(d=>new Promise((res,rej)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(r);t.oncomplete=res;t.onerror=()=>rej(t.error)}))}
+function getAll(){return db().then(d=>new Promise((res,rej)=>{const q=d.transaction(STORE,'readonly').objectStore(STORE).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)}))}
+function delRec(id){return db().then(d=>new Promise((res,rej)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)}))}
+
+const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function ytId(url){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1).split('/')[0];if(u.searchParams.get('v'))return u.searchParams.get('v');if(u.pathname.startsWith('/shorts/'))return u.pathname.split('/')[2];return null}catch(e){return null}}
+
+const objectUrls=[];
+function mkUrl(blob){const u=URL.createObjectURL(blob);objectUrls.push(u);return u}
+
+function makePoster(file){
+  return new Promise(resolve=>{
+    let done=false;
+    const fin=v=>{if(!done){done=true;resolve(v)}};
+    try{
+      const v=document.createElement('video');
+      v.muted=true;v.playsInline=true;v.preload='auto';
+      const url=mkUrl(file);
+      v.src=url;
+      v.addEventListener('loadeddata',()=>{try{v.currentTime=Math.min(1.2,(v.duration||3)/3)}catch(e){fin(null)}});
+      v.addEventListener('seeked',()=>{
+        try{
+          const c=document.createElement('canvas');
+          c.width=640;
+          c.height=Math.max(1,Math.round(640*(v.videoHeight||360)/(v.videoWidth||640)));
+          c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+          c.toBlob(b=>{fin(b)},'image/jpeg',.82);
+        }catch(e){fin(null)}
+      });
+      v.addEventListener('error',()=>fin(null));
+      setTimeout(()=>fin(null),6000);
+    }catch(e){fin(null)}
+  });
+}
+
+const SEEDS=[
+ {name:'שקשוקה',text:'מצרכים:\n4 עגבניות בשלות (או קופסה קטנה רסק)\nפלפל אדום ופלפל ירוק\n4 ביצים\n2 כפות שמן זית, כמון, פפריקה מתוקה, מלח\n\nאופן ההכנה:\nמטגנים את הפלפלים קוביות כמה דקות, מוסיפים עגבניות מרוסקות ותבלינים ומבשלים רך כ-15 דקות. שוברים את הביצים ישירות לרוטב, מכסים ומבשלים עד שהחלמון מתקשה. מגישים עם לחם טוב.'},
+ {name:'עוף בתנור בירקות שורש',text:'מצרכים:\n8 ירכי עוף, תפוחי אדמה, בטטה, גזר, בצל\nשמן זית, פפריקה, שום, טימין, מלח ופלפל\n\nאופן ההכנה:\nמערבבים את הירקות בשמן ותבלינים בתבנית, מניחים את העוף מעל, מזליפים שמן ומתקינים בתנור שחומם מראש ל-200 מעלות כ-50 דקות עד הזהבה. חצי דקה לפני הסוף אפשר גריל לקרום.'},
+ {name:'פסטה שמנת ופטריות',text:'מצרכים:\nחבילת פטוצ'יני, מגוון פטריות טריות, שמנת מתוקה, פרמזן, שום, חמאה\n\nאופן ההכנה:\nמטגנים את הפטריות בחמאה עד שהן מזהיבות, מוסיפים שום קצוץ לחצי דקה, מוזגים שמנת ומבשלים עד סמיכות. מערבבים פסטה אל-דנטה עם מעט מי בישול, מתבלים ומגררים פרמזן מעל.'}
+];
+async function seedIfNeeded(){
+  const list=await getAll();
+  if(list.some(r=>r.id==='__meta'))return;
+  const now=Date.now();
+  for(let i=0;i<SEEDS.length;i++){
+    await put({id:'seed'+i,name:SEEDS[i].name,text:SEEDS[i].text,videoUrl:null,video:null,poster:null,fileName:'',seedN:i,createdAt:now+i});
+  }
+  await put({id:'__meta',seeded:true,createdAt:now});
+}
+
+function thumbFor(r){
+  const t=document.createElement('div');t.className='thumb';
+  if(r.poster){const img=document.createElement('img');img.src=mkUrl(r.poster);img.alt='תמונה ממוסגרת של הסרטון למתכון '+r.name;t.appendChild(img);addPlay(t)}
+  else if(r.videoUrl){const img=document.createElement('img');img.src='https://i.ytimg.com/vi/'+ytId(r.videoUrl)+'/hqdefault.jpg';img.alt='תמונה מהסרטון למתכון '+r.name;img.onerror=()=>{img.remove();t.appendChild(Grad(r))};t.appendChild(img);addPlay(t)}
+  else t.appendChild(Grad(r));
+  return t;
+}
+function Grad(r){const g=document.createElement('div');g.className='grad grad'+((r.seedN!=null?r.seedN:(r.id.length+parseInt(r.id.replace(/\D/g,'')||'0',10)))%5);return g}
+function addPlay(t){const p=document.createElement('div');p.className='play';p.innerHTML='<span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>';t.appendChild(p)}
+
+function cardEl(r){
+  const el=document.createElement('article');el.className='card';
+  el.appendChild(thumbFor(r));
+  const b=document.createElement('div');b.className='cardbody';
+  const h=document.createElement('h3');h.textContent=r.name;b.appendChild(h);
+  const p=document.createElement('p');p.textContent=(r.videoUrl||r.video?'▶ ':'')+(r.text||'מתכון ללא טקסט, סרטון בלבד');b.appendChild(p);
+  el.appendChild(b);
+  el.addEventListener('click',()=>openView(r));
+  return el;
+}
+
+async function render(){
+  const q=($('q').value||'').trim().toLowerCase();
+  const list=(await getAll()).filter(r=>r.id!=='__meta').sort((a,b)=>b.createdAt-a.createdAt);
+  const filtered=q?list.filter(r=>((r.name+' '+(r.text||'')).toLowerCase().includes(q))):list;
+  $('stats').textContent=list.length?(list.length+' מתכונים'):' ';
+  const grid=$('grid');grid.innerHTML='';
+  filtered.forEach(r=>grid.appendChild(cardEl(r)));
+  const empty=$('empty');
+  empty.style.display=filtered.length?'none':'block';
+  $('emptyMsg').textContent=list.length?'לא נמצאו מתכונים לחיפוש הזה':'אין עדיין מתכונים. לוחצים על הפלוס ומוסיפים את הראשון.';
+}
+
+function openView(r){
+  currentView=r;
+  $('vName').textContent=r.name;
+  const m=$('vMedia');m.innerHTML='';
+  if(r.video&&r.video.size){
+    const v=document.createElement('video');v.className='viewvideo';v.controls=true;v.src=mkUrl(r.video);m.appendChild(v);
+  }else if(r.videoUrl){
+    const f=document.createElement('iframe');f.className='viewvideo';f.src='https://www.youtube.com/embed/'+ytId(r.videoUrl);f.allow='autoplay; encrypted-media';f.allowFullscreen=true;m.appendChild(f);
+  }else if(r.poster){
+    const img=document.createElement('img');img.className='viewvideo';img.src=mkUrl(r.poster);img.style.objectFit='cover';m.appendChild(img);
+  }else{m.style.display='none'}
+  m.style.display=m.childNodes.length?'block':'none';
+  const t=$('vText');
+  if(r.text){t.textContent=r.text;t.style.display='block'}else{t.style.display='none'}
+  $('viewOverlay').classList.add('open');
+}
+let currentView=null;
+$('closeView').addEventListener('click',()=>{$('viewOverlay').classList.remove('open');$('vMedia').innerHTML='';});
+$('viewOverlay').addEventListener('click',e=>{if(e.target===$('viewOverlay')){$('viewOverlay').classList.remove('open');$('vMedia').innerHTML='';}});
+$('vDel').addEventListener('click',async()=>{
+  if(!currentView)return;
+  if(!confirm('למחוק את המתכון "'+currentView.name+'"?'))return;
+  await delRec(currentView.id);
+  $('viewOverlay').classList.remove('open');$('vMedia').innerHTML='';
+  toast('המתכון נמחק');
+  render();
+});
+
+$('addBtn').addEventListener('click',()=>$('addOverlay').classList.add('open'));
+$('emptyAdd').addEventListener('click',()=>$('addOverlay').classList.add('open'));
+$('cancelAdd').addEventListener('click',()=>closeAdd());
+$('addOverlay').addEventListener('click',e=>{if(e.target===$('addOverlay'))closeAdd()});
+function closeAdd(){$('addOverlay').classList.remove('open');resetForm()}
+function resetForm(){$('addForm').reset();$('fileName').textContent=''}
+
+$('rFile').addEventListener('change',()=>{$('fileName').textContent=$('rFile').files[0]?$('rFile').files[0].name:''});
+
+$('addForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('rName').value.trim();
+  const text=$('rText').value.trim();
+  const link=$('rLink').value.trim();
+  const file=$('rFile').files[0]||null;
+  if(!name)return;
+  const rec={id:'r'+Date.now()+Math.floor(Math.random()*1000),name,text,videoUrl:null,video:null,poster:null,fileName:'',createdAt:Date.now()};
+  if(file&&file.type&&file.type.startsWith('video/')){
+    rec.video=file;rec.fileName=file.name;
+    toast('מכין תמונה ממוסגרת לסרטון...');
+    rec.poster=await makePoster(file);
+  }else if(link&&ytId(link)){
+    rec.videoUrl=link;
+  }
+  await put(rec);
+  closeAdd();
+  toast('המתכון נוסף!');
+  render();
+});
+
+$('q').addEventListener('input',render);
+
+seedIfNeeded().then(render);
+</script>
+</body>
+</html>
